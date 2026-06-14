@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Quest: The Fraction Forest · FreeStudy Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root {
+  --navy:#0B1F3A; --navy-mid:#1A3558; --blue:#1D4ED8; --blue-h:#1E40AF;
+  --teal:#0D9488; --teal-l:#2DD4BF; --bg:#EEF1F6; --panel:#FFFFFF;
+  --off:#F7F9FC; --bdr:#C9D3E0; --bdrl:#E2E8F0; --txt:#1E2A3B; --muted:#5A6878;
+  --gold:#F59E0B; --gold-l:#FCD34D;
+  --serif:'Source Serif 4','Times New Roman',serif;
+  --sans:'DM Sans','Helvetica Neue',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;flex-shrink:0;border-bottom:3px solid var(--teal);position:sticky;top:0;z-index:50}
+.topbar-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.topbar-brand-name{font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;line-height:1.1}
+.topbar-brand-tag{font-family:var(--sans);font-weight:400;font-size:7px;letter-spacing:1.8px;color:var(--teal-l);text-transform:uppercase}
+.topbar-center{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+.topbar-center .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7A96BC;display:block}
+.topbar-center .ttl{font-size:13px;font-weight:600;color:#fff}
+.topbar-center .ttl span{color:#CBD8EC;font-weight:400}
+.xp-pill{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:6px 14px;color:var(--gold-l);min-width:80px;justify-content:center}
+.xp-strip{background:var(--navy-mid);padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.xp-strip-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.xp-strip-label{font-size:11px;color:#7A96BC;font-weight:500;white-space:nowrap}
+.xp-bar-outer{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .5s ease}
+.xp-count{font-size:11px;color:var(--gold-l);font-weight:700;white-space:nowrap}
+.game-wrap{flex:1;max-width:760px;width:100%;margin:0 auto;padding:24px 18px 96px}
+.screen{display:none}
+.screen.active{display:block}
+.title-hero{text-align:center;padding:40px 20px 20px}
+.title-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:8px}
+.title-heading{font-family:var(--serif);font-size:2.6em;font-weight:600;color:var(--navy);line-height:1.2;margin-bottom:6px}
+.title-sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.dragon-display{font-size:5em;line-height:1;margin:16px 0;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.title-card{background:var(--panel);border:1px solid var(--bdr);border-radius:10px;padding:22px 26px;margin-bottom:18px}
+.title-card h3{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;border-bottom:1px solid var(--bdrl);padding-bottom:8px}
+.season-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.season-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:var(--off);border:1px solid var(--bdrl);font-weight:500}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cinematic-panel{background:var(--panel);border:1px solid var(--bdr);border-radius:10px;padding:28px 32px;margin-top:24px}
+.story-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:16px}
+.dialogue-box{background:var(--off);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:18px 20px;font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--txt);min-height:110px;margin-bottom:20px}
+.speaker{font-family:var(--sans);font-weight:700;color:var(--navy);font-size:13px}
+.level-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.level-badge{font-size:13px;font-weight:700;color:var(--navy);background:var(--bdrl);border-radius:20px;padding:5px 16px;letter-spacing:.03em}
+.level-tag{font-size:11px;background:var(--off);border:1.5px solid var(--bdr);border-radius:12px;padding:3px 12px;color:var(--muted);font-weight:500}
+.lesson-box{background:linear-gradient(135deg,rgba(13,148,136,.06),rgba(29,78,216,.04));border-left:4px solid var(--teal);border:1px solid rgba(13,148,136,.2);border-left-width:4px;padding:18px 20px;border-radius:0 8px 8px 0;margin-bottom:20px;line-height:1.7;font-size:14px}
+.lesson-box b{color:var(--navy);font-weight:700}
+.lesson-heading{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:block}
+.puzzle-box{background:var(--panel);border:1px solid var(--bdr);border-radius:10px;padding:24px 28px;margin-bottom:16px}
+.puzzle-counter{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.pip-wrap{display:flex;gap:4px}
+.pip{width:6px;height:6px;border-radius:50%;background:var(--bdrl)}
+.pip.done{background:var(--teal)}.pip.cur{background:var(--blue)}
+.puzzle-q{font-family:var(--serif);font-size:15.5px;line-height:1.75;color:var(--txt);margin-bottom:20px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-family:var(--serif);line-height:1.1}
+.frac .num{font-size:.85em;text-align:center;border-bottom:1.5px solid currentColor;padding:0 6px 1px}
+.frac .den{font-size:.85em;text-align:center;padding:1px 6px 0}
+.answer-row{display:flex;gap:10px;align-items:center;margin:16px 0;flex-wrap:wrap}
+.ans-label{font-size:12px;color:var(--muted);font-weight:500}
+input[type="number"],input[type="text"]{width:80px;padding:10px;font-size:1.1em;font-family:var(--serif);background:var(--off);color:var(--txt);border:1.5px solid var(--bdr);border-radius:6px;text-align:center;outline:none;transition:border-color .15s}
+input[type="number"]:focus,input[type="text"]:focus{border-color:var(--blue);background:#fff}
+.frac-sep{font-size:1.4em;color:var(--muted);font-weight:300}
+.action-row{display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:13.5px;font-weight:600;padding:10px 22px;border-radius:6px;border:none;cursor:pointer;transition:all .15s;letter-spacing:.02em}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;box-shadow:0 2px 8px rgba(13,148,136,.3)}
+.btn-primary:hover{box-shadow:0 4px 16px rgba(13,148,136,.4);transform:translateY(-1px)}
+.btn-secondary{background:var(--off);color:var(--txt);border:1.5px solid var(--bdr)}
+.btn-secondary:hover{background:var(--bdrl)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#F97316);color:#fff;box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.btn-gold:hover{box-shadow:0 4px 16px rgba(245,158,11,.4);transform:translateY(-1px)}
+.btn-danger{background:linear-gradient(135deg,#DC2626,#991B1B);color:#fff}
+.btn-danger:hover{transform:translateY(-1px)}
+.feedback{margin:12px 0;padding:12px 16px;border-radius:6px;font-size:13.5px;font-weight:600;line-height:1.5}
+.feedback.correct{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#064E3B}
+.feedback.wrong{background:#FEF2F2;border:1.5px solid #FCA5A5;color:#7F1D1D}
+.hint-box{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;padding:12px 16px;font-size:13px;color:#1E40AF;margin:10px 0;line-height:1.6}
+.hint-box strong{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.boss-header{text-align:center;padding:20px 0 10px}
+.boss-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#EF4444;font-weight:700;margin-bottom:6px}
+.boss-title-text{font-family:var(--serif);font-size:1.8em;font-weight:600;color:var(--navy);margin-bottom:16px}
+.boss-hp-wrap{background:var(--panel);border:1px solid var(--bdr);border-radius:8px;padding:16px 20px;margin-bottom:16px}
+.boss-hp-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:600}
+.boss-hp-bar{height:12px;background:var(--bdrl);border-radius:6px;overflow:hidden}
+.boss-hp-fill{height:100%;background:linear-gradient(90deg,#EF4444,#F97316);border-radius:6px;transition:width .5s ease}
+.boss-timer{font-size:15px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.boss-timer.urgent{color:#EF4444;animation:blink .5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.dragon-wrap{text-align:center;font-size:5em;margin:16px 0;line-height:1;animation:float 2.5s ease-in-out infinite}
+.dragon-hit{animation:shake .4s forwards !important}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.boss-q-panel{background:var(--panel);border:1px solid var(--bdr);border-radius:10px;padding:24px 28px;margin-bottom:16px}
+.boss-q-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.boss-q-text{font-family:var(--serif);font-size:16px;line-height:1.7;color:var(--txt)}
+.victory-wrap{text-align:center;padding:28px 0}
+.victory-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:8px}
+.victory-title{font-family:var(--serif);font-size:2.2em;font-weight:600;color:var(--navy);margin-bottom:8px}
+.victory-subtitle{font-size:15px;color:var(--muted);margin-bottom:22px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat-card{background:var(--panel);border:1px solid var(--bdr);border-radius:8px;padding:16px 10px;text-align:center}
+.stat-card .val{font-size:2em;font-weight:800;line-height:1;margin-bottom:4px}
+.stat-card .lbl{font-size:10px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.badge-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.badge-pill{background:linear-gradient(135deg,var(--gold),#F97316);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.mastery-panel{background:var(--panel);border:1px solid var(--bdr);border-radius:8px;padding:20px 24px;text-align:left;margin:18px 0}
+.mastery-panel h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bdrl)}
+.mastery-panel ul{list-style:none}
+.mastery-panel li{padding:7px 0;font-size:13.5px;color:var(--txt);border-bottom:1px solid var(--bdrl);display:flex;gap:10px;align-items:flex-start}
+.mastery-panel li:last-child{border:none}
+.chk{color:var(--teal);flex-shrink:0}
+.pgfoot{background:var(--navy);text-align:center;padding:28px 16px 36px;border-top:1px solid var(--navy-mid)}
+.pgfoot-inner{max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.pgfoot-name{font-family:var(--sans);font-weight:800;font-size:20px;letter-spacing:3px;color:#fff;text-transform:uppercase;margin-top:10px}
+.pgfoot-tag{font-family:var(--sans);font-size:10px;letter-spacing:2.5px;color:var(--teal-l);text-transform:uppercase;margin:4px 0 6px}
+.pgfoot-desc{font-size:11px;color:#7A96BC;text-align:center;margin-bottom:18px;line-height:1.6}
+.pgfoot-div{width:100%;height:1px;background:linear-gradient(90deg,transparent,#1A3558,transparent);margin-bottom:16px}
+.pgfoot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:14px}
+.pgfoot-link{display:flex;align-items:center;gap:7px;text-decoration:none;font-family:var(--sans);font-size:12px;font-weight:500}
+.pgfoot-icon{background:#1A3558;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.pgfoot-cta{display:inline-block;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-family:var(--sans);font-weight:700;font-size:12.5px;letter-spacing:1px;padding:10px 32px;border-radius:24px;text-decoration:none;text-transform:uppercase;margin-bottom:18px;box-shadow:0 4px 16px rgba(13,148,136,.35)}
+.pgfoot-copy{font-size:10.5px;color:#4A6080;text-align:center;line-height:1.8}
+.pgfoot-copy span{color:#7A96BC;font-weight:600}
+@media(max-width:640px){
+  .puzzle-box,.cinematic-panel{padding:16px 14px}
+  .game-wrap{padding:14px 10px 90px}
+  .title-heading{font-size:1.9em}
+  .season-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 44" width="26" height="30">
+      <circle cx="19" cy="6" r="5.5" fill="#2DD4BF"/>
+      <path d="M12,14 Q19,10 26,14 L24,23 L14,23 Z" fill="#2DD4BF"/>
+      <path d="M7,21 Q13,17 19,21 L19,32 Q13,30 7,32 Z" fill="#2DD4BF"/>
+      <path d="M19,21 Q25,17 31,21 L31,32 Q25,30 19,32 Z" fill="#2DD4BF"/>
+    </svg>
+    <div>
+      <div class="topbar-brand-name">FreeStudy Hub</div>
+      <div class="topbar-brand-tag">Learn Free. Go Further.</div>
+    </div>
+  </div>
+  <div class="topbar-center">
+    <span class="lbl">Math Quest · Season 1</span>
+    <div class="ttl">The Fraction Forest <span>· 5 Levels + Boss Battle</span></div>
+  </div>
+  <div class="xp-pill">⭐ <span id="xp-display">0 XP</span></div>
+</header>
+
+<div class="xp-strip">
+  <div class="xp-strip-inner">
+    <span class="xp-strip-label">XP Progress</span>
+    <div class="xp-bar-outer"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+    <span class="xp-count" id="xp-count">0 / 200</span>
+  </div>
+</div>
+
+<div class="game-wrap">
+
+  <!-- TITLE -->
+  <div class="screen active" id="screen-title">
+    <div class="title-hero">
+      <div class="title-eyebrow">FreeStudy Hub · Math Quest · Season 1</div>
+      <h1 class="title-heading">The Fraction Forest</h1>
+      <p class="title-sub">Master fractions through 5 skill levels, then face the Denominator Dragon in a timed boss battle.</p>
+      <div class="dragon-display">🐉</div>
+    </div>
+    <div class="title-card">
+      <h3>What You'll Master</h3>
+      <div class="season-grid">
+        <div class="season-item">🧪 Adding fractions</div>
+        <div class="season-item">🍶 Multiplying &amp; dividing</div>
+        <div class="season-item">⚔️ Comparing fractions</div>
+        <div class="season-item">🪞 Reciprocals &amp; roots</div>
+        <div class="season-item">📜 Fractions to percents</div>
+        <div class="season-item">🐉 Timed boss battle</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startNewGame()">🎮 Start New Journey</button>
+      <button class="btn btn-secondary" onclick="loadGame()">📊 Continue</button>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:14px;">Progress auto-saves in your browser</p>
+  </div>
+
+  <!-- CINEMATIC -->
+  <div class="screen" id="screen-cinematic">
+    <div class="cinematic-panel">
+      <div class="story-eyebrow">📜 Season 1 · Prologue</div>
+      <div class="dialogue-box" id="dialogue"></div>
+      <div style="text-align:right">
+        <button class="btn btn-secondary" id="dialogue-btn" onclick="nextDialogue()">Continue ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL -->
+  <div class="screen" id="screen-level">
+    <div class="level-header">
+      <span class="level-badge" id="level-title">Level 1-1</span>
+      <span class="level-tag" id="level-tag">Adding Fractions</span>
+    </div>
+    <div id="lesson-area"></div>
+    <div id="puzzle-area"></div>
+    <div id="feedback-area"></div>
+  </div>
+
+  <!-- BOSS -->
+  <div class="screen" id="screen-boss">
+    <div class="boss-header">
+      <div class="boss-eyebrow">⚔️ Final Boss Battle</div>
+      <div class="boss-title-text">The Denominator Dragon</div>
+    </div>
+    <div class="boss-hp-wrap">
+      <div class="boss-hp-row">
+        <span>🐉 Dragon HP: <strong id="boss-hp-text">7</strong>/7</span>
+        <span class="boss-timer" id="boss-timer">5:00</span>
+      </div>
+      <div class="boss-hp-bar"><div class="boss-hp-fill" id="boss-hp-bar" style="width:100%"></div></div>
+    </div>
+    <div class="dragon-wrap" id="dragon-icon">🐉</div>
+    <div class="boss-q-panel">
+      <div class="boss-q-label" id="boss-q-label">Strike 1 of 7</div>
+      <div class="boss-q-text" id="boss-question">Loading...</div>
+      <div class="answer-row" id="boss-answer-row" style="margin-top:18px"></div>
+      <div id="boss-feedback"></div>
+    </div>
+  </div>
+
+  <!-- VICTORY -->
+  <div class="screen" id="screen-victory">
+    <div class="victory-wrap">
+      <div class="victory-eyebrow">🎉 Season 1 Complete</div>
+      <div class="victory-title">Dragon Defeated!</div>
+      <div class="victory-subtitle">You've mastered the Fraction Forest.</div>
+      <div style="font-size:4em;margin:10px 0">🐉💀</div>
+      <div class="stats-grid" id="victory-stats"></div>
+      <div class="badge-wrap" id="badges-earned"></div>
+      <div class="mastery-panel" id="mastery-panel">
+        <h3>📇 Concepts Mastered</h3>
+        <ul id="mastery-list"></ul>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="alert('Season 2: Algebra Arena — coming soon to FreeStudy Hub!')">⚔️ Season 2 (Coming Soon)</button>
+        <button class="btn btn-secondary" onclick="goToTitle()">🏠 Title Screen</button>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted)">More practice at <a href="https://freestudyhub.store" target="_blank" style="color:var(--teal);font-weight:600">freestudyhub.store</a></p>
+    </div>
+  </div>
+
+</div><!-- /game-wrap -->
+
+<footer class="pgfoot">
+  <div class="pgfoot-inner">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 68" width="44" height="50">
+      <circle cx="30" cy="9" r="8.5" fill="#2DD4BF"/>
+      <path d="M19,22 Q30,17 41,22 L38,36 L22,36 Z" fill="#2DD4BF"/>
+      <path d="M10,33 Q20,27 30,33 L30,50 Q20,47 10,50 Z" fill="#2DD4BF"/>
+      <path d="M30,33 Q40,27 50,33 L50,50 Q40,47 30,50 Z" fill="#2DD4BF"/>
+    </svg>
+    <div class="pgfoot-name">FreeStudy Hub</div>
+    <div class="pgfoot-tag">Learn Free. Go Further.</div>
+    <div class="pgfoot-desc">
+      GRE &nbsp;·&nbsp; GMAT &nbsp;·&nbsp; Test Prep &nbsp;·&nbsp; Academic Coaching<br>
+      <span style="color:#94BAE8">Free for everyone &nbsp;·&nbsp; Premium for those who want more</span>
+    </div>
+    <div class="pgfoot-div"></div>
+    <div class="pgfoot-links">
+      <a href="tel:+2348032710570" class="pgfoot-link" style="color:#CBD8EC">
+        <span class="pgfoot-icon">📞</span>+234 803 271 0570
+      </a>
+      <a href="https://freestudyhub.store" target="_blank" class="pgfoot-link" style="color:#2DD4BF">
+        <span class="pgfoot-icon">🌐</span>freestudyhub.store
+      </a>
+      <a href="https://youtube.com/@LeonardNwosu-k8z" target="_blank" class="pgfoot-link" style="color:#FC4444">
+        <span class="pgfoot-icon">▶</span>youtube.com/@LeonardNwosu-k8z
+      </a>
+    </div>
+    <a href="https://freestudyhub.store" target="_blank" class="pgfoot-cta">Join Now — It's Free</a>
+    <div class="pgfoot-div"></div>
+    <div class="pgfoot-copy">Prepared by <span>Leonard Nwosu</span> &nbsp;·&nbsp; Free Study Hub<br>&copy; 2026 Free Study Hub. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+const state = {
+  xp:0, currentLevel:0, currentPuzzle:0,
+  bossHP:7, bossQuestionIndex:0, bossStartTime:0, bossTimer:null,
+  stats:{correct:0, total:0, hintsUsed:0}
+};
+
+const levels = [
+  {
+    id:'1-1', tag:'Adding Fractions', title:'Level 1-1: The Potion Mixer',
+    lesson:`<div class="lesson-box">
+      <span class="lesson-heading">📖 The Sage's Lesson</span>
+      <p><b>Same denominator?</b> Just add the tops!</p>
+      <p style="margin:10px 0;font-family:var(--serif);font-size:1.1em">
+        <span class="frac"><span class="num">2</span><span class="den">5</span></span> +
+        <span class="frac"><span class="num">1</span><span class="den">5</span></span> =
+        <span class="frac"><span class="num">3</span><span class="den">5</span></span>
+      </p>
+      <p style="margin-top:10px"><b>Different denominators?</b> Use the <b>BOW TIE</b> — cross-multiply up, multiply across the bottom.</p>
+      <p style="margin-top:8px;font-family:var(--serif);font-size:1.05em">
+        <span class="frac"><span class="num">a</span><span class="den">b</span></span> +
+        <span class="frac"><span class="num">c</span><span class="den">d</span></span> =
+        <span class="frac"><span class="num">ad + bc</span><span class="den">bd</span></span>
+      </p></div>`,
+    puzzles:[
+      {q:`Combine Moonwater and Dragon Oil:<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">2</span><span class="den">3</span></span> + <span class="frac"><span class="num">5</span><span class="den">7</span></span> = ?</span>`,type:'fraction',answer:[29,21],hint:'Bow tie! 2×7 = 14, 5×3 = 15, 3×7 = 21, then 14+15 = 29'},
+      {q:`Same denominator — simpler:<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">3</span><span class="den">8</span></span> + <span class="frac"><span class="num">2</span><span class="den">8</span></span> = ?</span>`,type:'fraction',answer:[5,8],hint:'Same bottom? Just add tops: 3+2 = 5'},
+      {q:`Independent test:<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">4</span><span class="den">9</span></span> + <span class="frac"><span class="num">5</span><span class="den">6</span></span> = ?</span>`,type:'fraction',answer:[23,18],hint:'Bow tie: 4×6=24, 5×9=45, 9×6=54 → 69/54. Simplify ÷3 = 23/18'}
+    ]
+  },
+  {
+    id:'1-2', tag:'Multiply & Divide', title:'Level 1-2: The Bottle Splitter',
+    lesson:`<div class="lesson-box">
+      <span class="lesson-heading">📖 Multiply & Divide</span>
+      <p><b>Multiplying?</b> Straight across — top×top, bottom×bottom.</p>
+      <p style="margin:10px 0;font-family:var(--serif);font-size:1.05em">
+        <span class="frac"><span class="num">2</span><span class="den">3</span></span> ×
+        <span class="frac"><span class="num">5</span><span class="den">7</span></span> =
+        <span class="frac"><span class="num">10</span><span class="den">21</span></span>
+      </p>
+      <p style="margin-top:10px"><b>Dividing?</b> 🎵 <b>KEEP</b> the first · <b>CHANGE</b> ÷ to × · <b>FLIP</b> the second!</p>
+      <p style="margin-top:8px;font-family:var(--serif);font-size:1.05em">
+        <span class="frac"><span class="num">2</span><span class="den">3</span></span> ÷
+        <span class="frac"><span class="num">5</span><span class="den">7</span></span> =
+        <span class="frac"><span class="num">2</span><span class="den">3</span></span> ×
+        <span class="frac"><span class="num">7</span><span class="den">5</span></span> =
+        <span class="frac"><span class="num">14</span><span class="den">15</span></span>
+      </p></div>`,
+    puzzles:[
+      {q:`Multiply:<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">3</span><span class="den">4</span></span> × <span class="frac"><span class="num">2</span><span class="den">5</span></span> = ?</span>`,type:'fraction',answer:[6,20],hint:'3×2=6 on top, 4×5=20 on bottom. Can simplify to 3/10'},
+      {q:`Divide (Keep-Change-Flip):<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">2</span><span class="den">3</span></span> ÷ <span class="frac"><span class="num">1</span><span class="den">6</span></span> = ?</span>`,type:'integer',answer:4,hint:'Flip 1/6 to 6/1. Then 2/3 × 6/1 = 12/3 = 4'},
+      {q:`Mix it up:<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">5</span><span class="den">8</span></span> ÷ 5 = ?</span>`,type:'fraction',answer:[1,8],hint:'5 = 5/1. Flip to 1/5. Then 5/8 × 1/5 = 5/40 = 1/8'}
+    ]
+  },
+  {
+    id:'1-3', tag:'Comparing Fractions', title:'Level 1-3: The Bow-Tie Duel',
+    lesson:`<div class="lesson-box">
+      <span class="lesson-heading">📖 Comparing Fractions</span>
+      <p>Which is bigger: <span class="frac" style="font-size:.9em"><span class="num">3</span><span class="den">4</span></span> or <span class="frac" style="font-size:.9em"><span class="num">5</span><span class="den">7</span></span>?</p>
+      <p style="margin-top:10px"><b>Draw the bow tie!</b> 3×7 = 21, 4×5 = 20. Since 21 &gt; 20 → 3/4 wins! 🏆</p>
+      <p style="margin-top:10px;background:var(--off);border-radius:4px;padding:8px 12px;font-size:13px"><b>Rule:</b> If a×d &gt; b×c, then a/b &gt; c/d</p>
+    </div>`,
+    puzzles:[
+      {q:`Duel 1 — which is larger?<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">3</span><span class="den">4</span></span> &nbsp;vs&nbsp; <span class="frac"><span class="num">5</span><span class="den">7</span></span></span><br><br>Type <b>L</b> for left · <b>R</b> for right · <b>E</b> for equal`,type:'choice',answer:'L',hint:'3×7=21, 4×5=20. 21>20 → left wins'},
+      {q:`Duel 2 — which is larger?<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">7</span><span class="den">11</span></span> &nbsp;vs&nbsp; <span class="frac"><span class="num">5</span><span class="den">8</span></span></span><br><br>Type L, R, or E.`,type:'choice',answer:'L',hint:'7×8=56, 11×5=55. 56>55 → left wins'},
+      {q:`Duel 3 — which is larger?<br><br><span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">3</span><span class="den">11</span></span> &nbsp;vs&nbsp; <span class="frac"><span class="num">5</span><span class="den">18</span></span></span><br><br>Type L, R, or E.`,type:'choice',answer:'R',hint:'3×18=54, 11×5=55. 55>54 → right wins'}
+    ]
+  },
+  {
+    id:'1-4', tag:'Reciprocals & Roots', title:'Level 1-4: The Mirror Mage',
+    lesson:`<div class="lesson-box">
+      <span class="lesson-heading">📖 Reciprocals & Roots</span>
+      <p><b>Reciprocal</b> = flip the fraction. <span class="frac" style="font-size:.9em"><span class="num">a</span><span class="den">b</span></span> → <span class="frac" style="font-size:.9em"><span class="num">b</span><span class="den">a</span></span></p>
+      <p style="margin-top:8px">Any number × its reciprocal = 1. Example: <span class="frac" style="font-size:.9em"><span class="num">3</span><span class="den">7</span></span> × <span class="frac" style="font-size:.9em"><span class="num">7</span><span class="den">3</span></span> = 1 ✓</p>
+      <p style="margin-top:12px"><b>Square root of a fraction:</b> take √ of top and bottom separately.</p>
+      <p style="margin-top:6px;font-family:var(--serif)">√(16/49) = 4/7</p>
+    </div>`,
+    puzzles:[
+      {q:`Find the reciprocal of <span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">7</span><span class="den">9</span></span></span>`,type:'fraction',answer:[9,7],hint:'Just flip it! 7/9 becomes 9/7'},
+      {q:`The mirror shows <span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">25</span><span class="den">64</span></span></span>. Find the square root:`,type:'fraction',answer:[5,8],hint:'√25 = 5, √64 = 8'},
+      {q:`Square this fraction: <span style="font-family:var(--serif);font-size:1.2em">(<span class="frac"><span class="num">3</span><span class="den">4</span></span>)²</span>`,type:'fraction',answer:[9,16],hint:'Square top: 3²=9. Square bottom: 4²=16'}
+    ]
+  },
+  {
+    id:'1-5', tag:'Fractions → Percents', title:'Level 1-5: The Royal Tax Collector',
+    lesson:`<div class="lesson-box">
+      <span class="lesson-heading">📖 Fraction → Percent</span>
+      <ol style="padding-left:20px;line-height:2.2">
+        <li>Divide top by bottom (get a decimal)</li>
+        <li>Multiply by 100</li>
+        <li>Add the % sign</li>
+      </ol>
+      <p style="margin-top:12px;background:var(--off);border-radius:4px;padding:8px 12px;font-family:var(--serif)">3/8 → 3÷8 = 0.375 → ×100 = <b>37.5%</b></p>
+      <p style="margin-top:10px;font-size:13px;color:var(--muted)">Quick ones: 1/2 = 50% · 1/4 = 25% · 3/4 = 75% · 1/5 = 20%</p>
+    </div>`,
+    puzzles:[
+      {q:`Village Oakshire pays <span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">1</span><span class="den">4</span></span></span> tax. Convert to percent (enter the number only, e.g. 25 for 25%):`,type:'integer',answer:25,hint:'1/4 = 0.25 = 25%'},
+      {q:`Village Ironforge pays <span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">7</span><span class="den">20</span></span></span> tax. Percent = ?`,type:'integer',answer:35,hint:'7÷20 = 0.35 = 35%'},
+      {q:`Village Pinehaven pays <span style="font-family:var(--serif);font-size:1.2em"><span class="frac"><span class="num">5</span><span class="den">8</span></span></span> tax. Percent = ? (include decimal if needed)`,type:'decimal',answer:62.5,hint:'5÷8 = 0.625 = 62.5%'}
+    ]
+  }
+];
+
+const bossQuestions = [
+  {q:'5/6 + 3/8 = ?',type:'fraction',answer:[29,24],hint:'(5×8+3×6)/(6×8) = 58/48 = 29/24'},
+  {q:'4/7 × 2/3 = ?',type:'fraction',answer:[8,21],hint:'Top: 4×2=8, Bottom: 7×3=21'},
+  {q:'5/9 ÷ 10/3 = ?',type:'fraction',answer:[1,6],hint:'Keep 5/9, flip 10/3 to 3/10 → 15/90 = 1/6'},
+  {q:'Which is LARGER: 7/11 or 5/8?\nType L, R, or E',type:'choice',answer:'L',hint:'7×8=56, 11×5=55 → left wins'},
+  {q:'(2/3)² = ?',type:'fraction',answer:[4,9],hint:'2²=4, 3²=9'},
+  {q:'√(25/64) = ?',type:'fraction',answer:[5,8],hint:'√25=5, √64=8'},
+  {q:'Convert 7/20 to percent\n(number only):',type:'integer',answer:35,hint:'7÷20=0.35=35%'}
+];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goToTitle(){showScreen('screen-title');}
+
+function updateXP(){
+  const pct=Math.min(100,state.xp/200*100);
+  document.getElementById('xp-bar').style.width=pct+'%';
+  document.getElementById('xp-display').textContent=state.xp+' XP';
+  document.getElementById('xp-count').textContent=state.xp+' / 200';
+}
+
+function startNewGame(){
+  state.xp=0;state.currentLevel=0;state.currentPuzzle=0;
+  state.stats={correct:0,total:0,hintsUsed:0};
+  saveGame();updateXP();dialogueStep=0;showDialogue();
+  showScreen('screen-cinematic');
+}
+function loadGame(){
+  const s=localStorage.getItem('fsh_mathquest_s1');
+  if(s){const d=JSON.parse(s);Object.assign(state,d);updateXP();
+    if(state.currentLevel<levels.length)startLevel();else showVictory();}
+  else startNewGame();
+}
+
+let dialogueStep=0;
+const dialogues=[
+  {speaker:'Master Elda',text:'"Apprentice! Thank the stars you\'ve arrived. The Denominator Dragon has cursed my potion supply — every recipe is scrambled into fractions!"'},
+  {speaker:'Master Elda',text:'"I haven\'t taken a student in ten years. But the dragon won\'t defeat itself. We start with the oldest magic: combining fractions."'},
+  {speaker:'Master Elda',text:'"Mix this first potion and I\'ll know if you\'re ready for the forest. Prove yourself!"'}
+];
+function showDialogue(){
+  const d=dialogues[dialogueStep];
+  document.getElementById('dialogue').innerHTML=`<div style="margin-bottom:10px"><span class="speaker">🧙 ${d.speaker}</span></div>${d.text}`;
+  const b=document.getElementById('dialogue-btn');
+  if(dialogueStep===dialogues.length-1){b.textContent='🎮 Begin Level 1-1';b.className='btn btn-primary';}
+  else{b.textContent='Continue ▶';b.className='btn btn-secondary';}
+}
+function nextDialogue(){
+  if(dialogueStep<dialogues.length-1){dialogueStep++;showDialogue();}
+  else startLevel();
+}
+
+function startLevel(){
+  state.currentPuzzle=0;
+  const lv=levels[state.currentLevel];
+  document.getElementById('level-title').textContent=lv.title;
+  document.getElementById('level-tag').textContent=lv.tag;
+  renderPuzzle();showScreen('screen-level');
+}
+
+function renderPuzzle(){
+  const lv=levels[state.currentLevel];
+  const pz=lv.puzzles[state.currentPuzzle];
+  const tot=lv.puzzles.length;
+  document.getElementById('lesson-area').innerHTML=lv.lesson;
+  document.getElementById('feedback-area').innerHTML='';
+  let pips='';
+  for(let i=0;i<tot;i++){
+    const cls=i<state.currentPuzzle?'pip done':i===state.currentPuzzle?'pip cur':'pip';
+    pips+=`<div class="${cls}"></div>`;
+  }
+  let ans='';
+  if(pz.type==='fraction'){
+    ans=`<div class="answer-row"><span class="ans-label">Answer:</span>
+      <input type="number" id="ans-num" placeholder="top" step="any">
+      <span class="frac-sep">/</span>
+      <input type="number" id="ans-den" placeholder="bottom" step="any">
+    </div>`;
+  } else if(pz.type==='integer'||pz.type==='decimal'){
+    ans=`<div class="answer-row"><span class="ans-label">Answer:</span>
+      <input type="number" id="ans-int" step="any" placeholder="enter answer" style="width:120px"></div>`;
+  } else if(pz.type==='choice'){
+    ans=`<div class="answer-row"><span class="ans-label">L / R / E:</span>
+      <input type="text" id="ans-choice" maxlength="1" placeholder="L/R/E" style="width:60px"></div>`;
+  }
+  document.getElementById('puzzle-area').innerHTML=`
+    <div class="puzzle-box">
+      <div class="puzzle-counter">Puzzle ${state.currentPuzzle+1} of ${tot} <div class="pip-wrap">${pips}</div></div>
+      <div class="puzzle-q">${pz.q}</div>
+      ${ans}
+      <div class="action-row">
+        <button class="btn btn-secondary" onclick="showHint()" style="font-size:12.5px;padding:8px 16px">💡 Hint</button>
+        <button class="btn btn-primary" onclick="submitAnswer()">✅ Submit Answer</button>
+      </div>
+    </div>`;
+}
+
+function showHint(){
+  const pz=levels[state.currentLevel].puzzles[state.currentPuzzle];
+  document.getElementById('feedback-area').innerHTML=
+    `<div class="hint-box"><strong>💡 Hint</strong>${pz.hint}</div>`;
+  state.stats.hintsUsed++;
+}
+
+function gcd(a,b){return b===0?a:gcd(b,a%b);}
+
+function submitAnswer(){
+  const pz=levels[state.currentLevel].puzzles[state.currentPuzzle];
+  let correct=false,ua='';
+  if(pz.type==='fraction'){
+    const n=parseInt(document.getElementById('ans-num').value);
+    const d=parseInt(document.getElementById('ans-den').value);
+    if(isNaN(n)||isNaN(d)||d===0){showFeedback('Please enter both numbers (bottom cannot be zero).',false);return;}
+    ua=n+'/'+d;
+    const[aN,aD]=pz.answer;
+    const uG=gcd(Math.abs(n),Math.abs(d));const aG=gcd(Math.abs(aN),Math.abs(aD));
+    correct=(n/uG===aN/aG)&&(d/uG===aD/aG);
+  } else if(pz.type==='integer'||pz.type==='decimal'){
+    const v=parseFloat(document.getElementById('ans-int').value);
+    if(isNaN(v)){showFeedback('Please enter a number.',false);return;}
+    ua=v;correct=Math.abs(v-pz.answer)<0.01;
+  } else if(pz.type==='choice'){
+    const v=document.getElementById('ans-choice').value.toUpperCase().trim();
+    ua=v;correct=(v===pz.answer);
+  }
+  state.stats.total++;
+  if(correct){
+    state.stats.correct++;state.xp+=15;updateXP();saveGame();
+    showFeedback('✅ Correct! +15 XP',true);
+    setTimeout(nextPuzzle,1600);
+  } else {
+    const fmtA=Array.isArray(pz.answer)?pz.answer[0]+'/'+pz.answer[1]:pz.answer;
+    showFeedback(`❌ Not quite — you entered "${ua}". The answer is ${fmtA}. Check the hint and try again!`,false);
+  }
+}
+function showFeedback(msg,ok){
+  document.getElementById('feedback-area').innerHTML=`<div class="feedback ${ok?'correct':'wrong'}">${msg}</div>`;
+}
+
+function nextPuzzle(){
+  state.currentPuzzle++;
+  const lv=levels[state.currentLevel];
+  if(state.currentPuzzle<lv.puzzles.length){renderPuzzle();}
+  else {
+    state.xp+=25;updateXP();
+    if(state.currentLevel<levels.length-1){
+      state.currentLevel++;saveGame();
+      setTimeout(()=>{alert(`🎉 ${lv.title} complete! +25 XP bonus.\n\nUp next: ${levels[state.currentLevel].title}`);startLevel();},200);
+    } else {
+      state.currentLevel++;saveGame();setTimeout(startBoss,600);
+    }
+  }
+}
+
+function startBoss(){
+  state.bossHP=bossQuestions.length;state.bossQuestionIndex=0;
+  state.bossStartTime=Date.now();
+  showScreen('screen-boss');renderBossQuestion();
+  state.bossTimer=setInterval(updateBossTimer,1000);
+}
+function updateBossTimer(){
+  const elapsed=Math.floor((Date.now()-state.bossStartTime)/1000);
+  const rem=300-elapsed;
+  if(rem<=0){
+    clearInterval(state.bossTimer);
+    document.getElementById('boss-feedback').innerHTML=
+      '<div class="feedback wrong">⏰ Time\'s up! The dragon escapes... try again!</div>'+
+      '<div style="margin-top:12px"><button class="btn btn-gold" onclick="startBoss()">🔄 Retry Boss</button></div>';
+    return;
+  }
+  const m=Math.floor(rem/60),s=rem%60;
+  const el=document.getElementById('boss-timer');
+  el.textContent=m+':'+(s<10?'0':'')+s;
+  el.className='boss-timer'+(rem<30?' urgent':'');
+}
+function renderBossQuestion(){
+  const q=bossQuestions[state.bossQuestionIndex];
+  document.getElementById('boss-hp-text').textContent=state.bossHP;
+  document.getElementById('boss-hp-bar').style.width=(state.bossHP/bossQuestions.length*100)+'%';
+  document.getElementById('boss-q-label').textContent='Strike '+(state.bossQuestionIndex+1)+' of '+bossQuestions.length;
+  document.getElementById('boss-question').innerHTML=q.q.replace(/\n/g,'<br>');
+  document.getElementById('boss-feedback').innerHTML='';
+  let h='';
+  if(q.type==='fraction'){
+    h=`<span class="ans-label">Answer:</span>
+      <input type="number" id="b-num" placeholder="top" step="any">
+      <span class="frac-sep">/</span>
+      <input type="number" id="b-den" placeholder="bottom" step="any">
+      <button class="btn btn-danger" onclick="submitBoss()" style="margin-left:8px">⚔️ Strike!</button>`;
+  } else if(q.type==='integer'||q.type==='decimal'){
+    h=`<span class="ans-label">Answer:</span>
+      <input type="number" id="b-int" step="any" placeholder="answer" style="width:110px">
+      <button class="btn btn-danger" onclick="submitBoss()" style="margin-left:8px">⚔️ Strike!</button>`;
+  } else {
+    h=`<span class="ans-label">L / R / E:</span>
+      <input type="text" id="b-choice" maxlength="1" placeholder="L/R/E" style="width:60px">
+      <button class="btn btn-danger" onclick="submitBoss()" style="margin-left:8px">⚔️ Strike!</button>`;
+  }
+  document.getElementById('boss-answer-row').innerHTML=h;
+}
+function submitBoss(){
+  const q=bossQuestions[state.bossQuestionIndex];
+  let correct=false;
+  if(q.type==='fraction'){
+    const n=parseInt(document.getElementById('b-num').value);
+    const d=parseInt(document.getElementById('b-den').value);
+    if(isNaN(n)||isNaN(d)||d===0){document.getElementById('boss-feedback').innerHTML='<div class="feedback wrong">Enter both numbers!</div>';return;}
+    const uG=gcd(Math.abs(n),Math.abs(d));const aG=gcd(Math.abs(q.answer[0]),Math.abs(q.answer[1]));
+    correct=(n/uG===q.answer[0]/aG)&&(d/uG===q.answer[1]/aG);
+  } else if(q.type==='integer'||q.type==='decimal'){
+    const v=parseFloat(document.getElementById('b-int').value);
+    if(isNaN(v)){document.getElementById('boss-feedback').innerHTML='<div class="feedback wrong">Enter a number!</div>';return;}
+    correct=Math.abs(v-q.answer)<0.01;
+  } else {
+    const v=document.getElementById('b-choice').value.toUpperCase().trim();
+    correct=(v===q.answer);
+  }
+  if(correct){
+    state.bossHP--;state.xp+=20;updateXP();
+    const ic=document.getElementById('dragon-icon');
+    ic.classList.add('dragon-hit');setTimeout(()=>ic.classList.remove('dragon-hit'),500);
+    document.getElementById('boss-feedback').innerHTML='<div class="feedback correct">⚔️ Direct hit! The dragon staggers! +20 XP</div>';
+    state.bossQuestionIndex++;
+    if(state.bossHP<=0){clearInterval(state.bossTimer);setTimeout(showVictory,1200);}
+    else setTimeout(renderBossQuestion,1400);
+  } else {
+    const fmtA=Array.isArray(q.answer)?q.answer[0]+'/'+q.answer[1]:q.answer;
+    document.getElementById('boss-feedback').innerHTML=
+      `<div class="feedback wrong">❌ Missed! Answer was ${fmtA}. Hint: ${q.hint}</div>`;
+  }
+}
+
+function showVictory(){
+  const elapsed=Math.floor((Date.now()-state.bossStartTime)/1000);
+  const m=Math.floor(elapsed/60),s=elapsed%60;
+  const acc=state.stats.total>0?Math.round(state.stats.correct/state.stats.total*100):0;
+  document.getElementById('victory-stats').innerHTML=`
+    <div class="stat-card"><div class="val" style="color:var(--navy)">${state.xp}</div><div class="lbl">Total XP</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--teal)">${acc}%</div><div class="lbl">Accuracy</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--blue)">${state.stats.hintsUsed}</div><div class="lbl">Hints Used</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--gold)">${m}:${(s<10?'0':'')+s}</div><div class="lbl">Boss Time</div></div>`;
+  document.getElementById('badges-earned').innerHTML=
+    [['🧪','Potion Mixer'],['🍶','Bottle Splitter'],['⚔️','Duelist'],['🪞','Mirror Walker'],['📜','Royal Scribe'],['🐉','Dragon Slayer']]
+    .map(([i,n])=>`<span class="badge-pill">${i} ${n}</span>`).join('');
+  const items=['Add fractions (same denominator)','Add fractions (Bow Tie method)','Multiply fractions','Divide fractions (Keep-Change-Flip)','Compare fractions (Bow Tie)','Find reciprocals','Square fractions and take roots','Convert fractions to percents','Apply all skills under time pressure'];
+  const ul=document.getElementById('mastery-list');
+  items.forEach(t=>{const li=document.createElement('li');li.innerHTML=`<span class="chk">✅</span>${t}`;ul.appendChild(li);});
+  localStorage.removeItem('fsh_mathquest_s1');
+  showScreen('screen-victory');
+}
+
+function saveGame(){
+  localStorage.setItem('fsh_mathquest_s1',JSON.stringify({
+    xp:state.xp,currentLevel:state.currentLevel,
+    currentPuzzle:state.currentPuzzle,stats:state.stats
+  }));
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(document.getElementById('screen-level').classList.contains('active'))submitAnswer();
+  else if(document.getElementById('screen-boss').classList.contains('active'))submitBoss();
+});
+</script>
+</body>
+</html>
